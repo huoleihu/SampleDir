@@ -4,6 +4,15 @@
         <title>SampleDir</title>
         <item>
             <title>1.0.4</title>
+            <pubDate>Wed, 02 Dec 2026 22:52:31 +0800</pubDate>
+            <sparkle:version>22</sparkle:version>
+            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://dl.sampledir.com/releases/SampleDir-1.0.4-arm64(22).dmg" length="3870962" type="application/octet-stream" sparkle:edSignature="QWiwAIHuBhvT0WhNgKbFZ6IJYJcmP/owqsEQCxCjBh+ibPxiWYB3+PcIyRy80aVfuf1VBqCGs0K1gbVBYa+2BA=="/>
+        </item>
+        <item>
+            <title>1.0.4</title>
             <pubDate>Wed, 02 Dec 2026 22:48:53 +0800</pubDate>
             <sparkle:version>21</sparkle:version>
             <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
@@ -19,15 +28,6 @@
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <enclosure url="https://dl.sampledir.com/releases/SampleDir-1.0.4-arm64(20).dmg" length="3870951" type="application/octet-stream" sparkle:edSignature="c1DYyosQ67rmCC3drlW5xID7p/aX3P2PNsWjS86SsBkEcoT1S6biPwJA5VRkijRY5Hy0Oq9g9TdMmUDCYQlTBw=="/>
-        </item>
-        <item>
-            <title>1.0.4</title>
-            <pubDate>Sat, 21 Nov 2026 22:58:36 +0800</pubDate>
-            <sparkle:version>19</sparkle:version>
-            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://dl.sampledir.com/releases/SampleDir-1.0.4-arm64(19).dmg" length="3865988" type="application/octet-stream" sparkle:edSignature="SkAHFwHlJ1D+dCVTFhHYRRiyHr/+ESXHwQRVWe+REu5z0A3pOAYEiq/9hi6ClpvvWfJZw87dKsWZdRyk2qd8CA=="/>
         </item>
         <item>
             <title>1.0.4</title>
