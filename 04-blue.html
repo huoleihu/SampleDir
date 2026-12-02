@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SampleDir — 本地优先的 Mac 采样管理器</title>
+<meta name="description" content="SampleDir 是一款本地优先的 Mac 采样管理器（macOS 采样管理软件）：可视化波形、智能试听、标签收藏，所有元数据随文件夹走。"/>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"/>
+<!-- 明亮科技版：居中 Hero + 格式条 + 交替图文 + 定价卡 + CTA 带 -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+a{text-decoration:none}
+svg{display:block}
+img{display:block;max-width:100%}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;padding:1px 5px;border-radius:4px}
+.player{overflow:hidden}
+.player__bar{display:flex;align-items:center;gap:8px;padding:11px 14px}
+.player__bar .dots{display:flex;gap:5px}
+.player__bar .dots i{width:8px;height:8px;border-radius:50%}
+.player__bar .fname{font-size:12px;margin-left:6px}
+.player__bar .fmt{font-size:10px;padding:1px 7px;border-radius:4px;margin-left:auto;font-weight:600}
+.player__body{padding:20px 18px 14px}
+.wave{display:flex;align-items:center;gap:2.5px;height:118px}
+.wave i{flex:1;border-radius:2px}
+.player__ctrl{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:12px}
+.play{width:30px;height:30px;display:grid;place-items:center;flex:none}
+.play svg{width:13px;height:13px}
+.track{flex:1;height:4px;border-radius:3px;position:relative}
+.track::before{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:3px}
+.track::after{content:"";position:absolute;left:38%;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%)}
+.time{font-size:11px;font-variant-numeric:tabular-nums}
+
+
+:root{--bg:#fff;--soft:#f5f7fb;--text:#16233a;--body:#53627a;--faint:#8794a8;--line:#e2e8f2;--accent:#2563eb;--accent-d:#1d4ed8;--accent-soft:#eaf1ff}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}code{background:var(--accent-soft);color:var(--accent-d);padding:1px 5px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 30px}
+.center{text-align:center}
+.bnav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);z-index:10}
+.bnav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.blogo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:var(--text)}
+.blogo img{width:28px;height:28px;border-radius:8px}
+.blinks{display:flex;gap:24px;margin-left:auto;font-size:13.5px}.blinks a{color:var(--body)}
+.bghost,.bsolid,.bdlbtn,.bcta-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:600;padding:9px 18px;border-radius:9px;transition:.16s}
+.bghost{border:1px solid var(--line);color:var(--body)}
+.bsolid,.bdlbtn,.bcta-btn{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.bghost:hover{background:var(--soft)}.bsolid:hover,.bdlbtn:hover,.bcta-btn:hover{background:var(--accent-d)}
+.bhero{background:linear-gradient(180deg,#f3f7ff,#fff);padding:76px 0 60px;border-bottom:1px solid var(--line)}
+.bpill{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px}
+.bhero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.18;letter-spacing:-1.4px;margin:18px 0}
+.bhero p{font-size:17px;color:var(--body);max-width:38em;margin:0 auto}
+.bdl{margin:28px 0 0}.bdlbtn{font-size:15px;padding:13px 26px;box-shadow:0 8px 22px rgba(37,99,235,.22)}
+.bdlbtn svg{width:16px;height:16px}
+.bdl small{display:block;margin-top:12px;font-size:12px;color:var(--faint)}
+.bhero-fig{max-width:860px;margin:48px auto 0}
+.player{border-radius:14px;box-shadow:0 20px 50px rgba(37,99,235,.12);border-color:var(--line)}
+.player__bar{border-bottom:1px solid var(--line)}
+.player__bar .fmt{background:var(--accent-soft);color:var(--accent)}
+.wave i{border-radius:3px;background:#d4e0f5}.wave i.on{background:var(--accent)}
+.play{border-radius:50%;background:var(--accent)}.play svg{fill:#fff}
+.track::before,.track::after{background:var(--accent)}
+.formatbar{background:var(--text);color:#fff;padding:14px 0}
+.formatbar .wrap{display:flex;align-items:center;gap:20px;font-size:13px;flex-wrap:wrap}
+.formatbar b{font-size:12px;letter-spacing:.6px;background:rgba(255,255,255,.14);padding:3px 12px;border-radius:5px}
+.formatbar .sep{opacity:.4}
+.bsec{padding:72px 0}.bsec.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bhead{margin-bottom:36px}.bhead.center{text-align:center}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.8px}.bhead p{color:var(--body);margin-top:8px}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;box-shadow:0 6px 20px rgba(20,40,80,.04);transition:.18s}
+.bcard:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(37,99,235,.12)}
+.bi{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.bi svg{width:22px;height:22px}
+.bcard h3{font-size:17px;margin-bottom:7px}.bcard p{font-size:13.5px;color:var(--body)}
+.bsplit{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.bsplit.reverse{grid-template-columns:.9fr 1.1fr}
+.bkicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.btext h2{margin-bottom:14px}.btext>p{color:var(--body);font-size:15px}
+.blist{list-style:none;display:grid;gap:14px;margin-top:24px}
+.blist li{padding-left:26px;position:relative;font-size:14px;color:var(--body)}
+.blist li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent-soft);border:2px solid var(--accent)}
+.blist b{display:block;color:var(--text);font-size:14.5px}
+.bfig figure{border-radius:16px;box-shadow:0 14px 36px rgba(20,40,80,.1);border-color:var(--line)}
+figcaption{font-size:11px;color:var(--faint);padding:10px 14px;border-top:1px solid var(--line);background:#fff}
+.bsteps{display:grid;gap:16px;margin-top:24px}
+.bstep{display:flex;gap:16px;align-items:flex-start;padding:16px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.bsnum{font-size:13px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:7px;flex:none}
+.bstep h3{font-size:15px;margin-bottom:4px}.bstep p{font-size:13px;color:var(--body)}
+.bspecs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bspec{text-align:center;padding:26px 20px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.bsi{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 14px}
+.bsi svg{width:22px;height:22px}.bspec h3{font-size:16px;margin-bottom:8px}.bspec p{font-size:13px;color:var(--body)}
+.bplans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:920px;margin:0 auto}
+.bplan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;text-align:center;display:flex;flex-direction:column}
+.bplan.featured{border:2px solid var(--accent);box-shadow:0 16px 40px rgba(37,99,235,.15)}
+.btag{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.6px}
+.bprice{font-size:36px;font-weight:800;letter-spacing:-1.5px;margin:12px 0 4px}
+.bterm{font-size:12.5px;color:var(--faint);min-height:36px}
+.bbtn{margin-top:18px;background:var(--accent);color:#fff;padding:10px;border-radius:9px;font-size:13px;font-weight:600}
+.bplan.featured .bbtn{background:var(--accent-d)}
+.bver{font-size:18px;font-weight:700;color:var(--accent);margin-bottom:12px}.bver time{font-size:11px;color:var(--faint);margin-left:8px;font-weight:400}
+.brel{list-style:none;display:grid;gap:8px}.brel li{font-size:13.5px;color:var(--body);padding-left:18px;position:relative}
+.brel li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.bmore{display:inline-block;margin-top:14px;font-size:13px}
+.qa{border-bottom:1px solid var(--line);padding:11px 0}
+.qa summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none}.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";color:var(--accent);float:right;font-size:18px}.qa[open] summary::after{content:"−"}
+.qa p{font-size:12.5px;color:var(--body);margin-top:8px}
+.bcta{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;padding:64px 0}
+.bcta h2{font-size:clamp(24px,3vw,34px)}.bcta p{opacity:.8;margin:10px 0 24px}
+.bcta-btn{background:#fff;color:var(--accent);font-size:15px;padding:13px 26px;border:0}
+.bcta-btn:hover{background:#f0f5ff;color:var(--accent-d)}
+footer{background:#0f172a;color:#cbd5e1;padding:40px 0 30px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+.fbrand .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;color:#fff}
+.fbrand p{font-size:12px;color:#94a3b8;margin-top:10px}
+.foot h4{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#fff;margin-bottom:12px}
+.foot nav{display:grid;gap:8px;font-size:12.5px}.foot nav a{color:#94a3b8}.foot nav a:hover{color:#fff}
+.copy{border-top:1px solid #1e293b;margin-top:26px;padding-top:16px;font-size:11px;color:#64748b;display:flex;justify-content:space-between}
+@media(max-width:900px){.blinks{display:none}.bhero-fig{margin-top:34px}.bgrid,.bplans,.bspecs{grid-template-columns:1fr}.bsplit,.bsplit.reverse{grid-template-columns:1fr;gap:32px}.foot{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<nav class="bnav"><div class="wrap"><a href="#top" class="blogo"><img src="assets/img/logo.svg" alt=""/>SampleDir</a><div class="blinks"><a href="#features">功能</a><a href="#app">界面</a><a href="#how">工作方式</a><a href="#license">授权</a></div><a href="https://github.com/huoleihu/SampleDir" class="bghost" target="_blank" rel="noopener">GitHub</a><a href="#download" class="bsolid">免费下载</a></div></nav>
+<header id="top" class="bhero"><div class="wrap center">
+  <span class="bpill">SampleDir 1.0.4 · macOS</span>
+  <h1>本地优先的 Mac 采样管理器</h1>
+  <p>把本地采样目录整理成可检索的素材库。可视化波形、双击试听、标签与收藏，所有元数据随文件夹走。</p>
+  <div id="download" class="bdl"><a href="https://dl.sampledir.com/releases/SampleDir-1.0.4-arm64(20).dmg" class="bsolid bdlbtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>下载 for macOS</a><small>Apple Silicon · macOS 11+ · 无账号 · 无云端 · 14 天试用</small></div>
+  <div class="bhero-fig"><div class="player"><div class="player__bar"><span class="dots"><i></i><i></i><i></i></span><span class="fname">kick_loop_128bpm.wav</span><span class="fmt">WAV</span></div><div class="player__body"><div class="wave"></div><div class="player__ctrl"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="track"></span><span class="time">0:23 / 1:04</span></div></div></div></div>
+</div></header>
+<div class="formatbar"><div class="wrap"><span>支持格式</span><b>WAV</b><b>AIFF</b><b>MP3</b><b>FLAC</b><span class="sep">·</span><span>元数据随文件夹走</span><span class="sep">·</span><span>完全离线</span></div></div>
+
+<section id="features" class="bsec"><div class="wrap"><div class="bhead center"><h2>功能</h2><p>扫描、试听、标记、检索与导出</p></div><div class="bgrid"><div class="bcard"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><h3>文件夹即库</h3><p>加入文件夹即递归扫描 WAV / AIFF / MP3 / FLAC，按 BPM、Key 与命名规律自动识别。</p></div><div class="bcard"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></div><h3>双击即试听</h3><p>双击立即播放，方向键连续试听，Enter 重播，空格暂停。</p></div><div class="bcard"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3l2-7 4 14 2-7h5"/></svg></div><h3>可视化波形</h3><p>1200 点 RMS 波形，点击任意位置即可从那里开始播放。</p></div><div class="bcard"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg></div><h3>搜索与筛选</h3><p>按文件名、备注、标签搜索，左侧标签云一键筛选，⌘F 聚焦、Esc 清空。</p></div><div class="bcard"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8z"/></svg></div><h3>收藏与评分</h3><p>行首一键收藏，支持命名收藏夹；五星评分，按评分排序。</p></div><div class="bcard"><div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>拖拽导出</h3><p>把采样直接拖到 Logic Pro、GarageBand 或访达，接入现有工作流。</p></div></div></div></section>
+
+<section id="app" class="bsec alt"><div class="wrap bsplit"><div class="bfig"><figure><img src="assets/images/mydemopage.png" alt="SampleDir 三栏工作台" loading="lazy"/><figcaption>SampleDir 1.0 · 三栏工作台</figcaption></figure></div><div class="btext"><span class="bkicker">界面</span><h2>一眼看清每一份采样</h2><p>左侧目录与标签，中间采样列表，右侧详情与波形。信息密集，却一目了然。</p><ul class="blist"><li><b>智能试听</b>双击即播，方向键连续试听</li><li><b>波形跳播</b>点击波形任意位置开始播放</li><li><b>信息密集</b>时长、Key、BPM、格式、评分一屏尽览</li><li><b>标签收藏</b>快速定位目标音频</li></ul></div></div></section>
+
+<section id="how" class="bsec"><div class="wrap bsplit reverse"><div class="btext"><span class="bkicker">工作方式</span><h2>三步开始整理</h2><div class="bsteps"><div class="bstep"><div class="bsnum">01</div><div><h3>添加文件夹</h3><p>选择采样目录，SampleDir 递归扫描并建立索引。</p></div></div><div class="bstep"><div class="bsnum">02</div><div><h3>试听与标记</h3><p>双击试听、方向键连续播放；加星、写备注、打标签。</p></div></div><div class="bstep"><div class="bsnum">03</div><div><h3>检索</h3><p>输入关键词或点标签筛选，元数据保存在文件夹内。</p></div></div></div></div><div class="bfig"><div class="player"><div class="player__bar"><span class="dots"><i></i><i></i><i></i></span><span class="fname">kick_loop_128bpm.wav</span><span class="fmt">WAV</span></div><div class="player__body"><div class="wave"></div><div class="player__ctrl"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="track"></span><span class="time">0:23 / 1:04</span></div></div></div></div></div></section>
+
+<section class="bsec alt"><div class="wrap"><div class="bhead center"><h2>技术说明</h2></div><div class="bspecs"><div class="bspec"><div class="bsi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><h3>数据格式</h3><p>元数据以 <code>.sampledir.json</code> 存于采样文件夹内，复制、备份、换机不丢失，不依赖云服务。</p></div><div class="bspec"><div class="bsi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3l2-7 4 14 2-7h5"/></svg></div><h3>运行环境</h3><p>内置 JRE 与 ffmpeg，macOS 11+，支持 Apple Silicon；无需额外安装运行环境。</p></div><div class="bspec"><div class="bsi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><h3>离线运行</h3><p>完全本地运行，无联网激活，音频文件不会上传到任何地方。</p></div></div></div></section>
+
+<section id="license" class="bsec"><div class="wrap"><div class="bhead center"><h2>授权</h2><p>下载后先试用，到期后选择买断或按年订阅</p></div><div class="bplans"><div class="bplan "><span class="btag">试用</span><div class="bprice">14 天</div><div class="bterm">全功能，无需注册与信用卡</div><a href="#download" class="bbtn">下载试用</a></div><div class="bplan featured"><span class="btag">永久买断</span><div class="bprice">$89</div><div class="bterm">一次付费，终身使用与免费更新</div><a href="#download" class="bbtn">下载试用</a></div><div class="bplan "><span class="btag">按年订阅</span><div class="bprice">$49 / 年</div><div class="bterm">与买断版功能一致，随时可取消</div><a href="#download" class="bbtn">下载试用</a></div></div></div></section>
+
+<section class="bsec alt"><div class="wrap bsplit"><div><div class="bhead"><h2>更新记录</h2></div><div class="bver">v1.0.4 <time>当前版本</time></div><ul class="brel"><li>采样支持拖拽导出到 Logic Pro / GarageBand / Finder</li><li>修复从 git 拉取后首次启动 NPE 崩溃</li><li>品牌更名 SampleDir</li></ul><a href="changelog.html" class="bmore">完整更新日志 →</a></div><div><div class="bhead"><h2>常见问题</h2></div><div class="bfaq"><details class="qa"><summary>我的采样文件会被上传到云端吗？</summary><p>不会。SampleDir 完全本地运行，你的音频文件、备注和标记都留在自己的硬盘上，没有账号，也不需要联网。</p></details><details class="qa"><summary>支持哪些音频格式？</summary><p>支持 WAV、AIFF、MP3 和 FLAC，加入文件夹后自动递归扫描并建立索引。</p></details><details class="qa"><summary>换电脑后我的标记还在吗？</summary><p>在。所有备注、标签、评分和收藏都写进文件夹内的 .sampledir.json 文件，复制或备份文件夹即可完整迁移。</p></details><details class="qa"><summary>免费试用期有什么限制？</summary><p>14 天内所有功能完整可用，没有功能阉割，也不需要绑定信用卡。到期后再决定是否购买。</p></details><details class="qa"><summary>可以在哪些系统上运行？</summary><p>macOS 11+，支持 Apple Silicon。软件内置 JRE 与 ffmpeg，无需额外配置环境。</p></details></div></div></div></section>
+
+<div class="bcta"><div class="wrap center"><h2>开始整理你的采样库</h2><p>下载即用 · 14 天全功能试用 · 无需注册</p><a href="https://dl.sampledir.com/releases/SampleDir-1.0.4-arm64(20).dmg" class="bcta-btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>下载 for macOS</a></div></div>
+<footer><div class="wrap"><div class="foot">
+    <div class="fbrand"><a href="#top" class="logo"><img src="assets/img/logo.svg" alt="" /><span>Sample<em>Dir</em></span></a><p>本地优先的采样素材库管理器，数据随文件夹走。</p></div>
+    <div><h4>产品</h4><nav><a href="#features">功能</a><a href="#license">授权</a><a href="#download">下载</a><a href="changelog.html">更新日志</a></nav></div>
+    <div><h4>资源</h4><nav><a href="help.html">帮助文档</a><a href="https://github.com/huoleihu/SampleDir" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/huoleihu/SampleDir/issues" target="_blank" rel="noopener">反馈问题</a></nav></div>
+    <div><h4>法律</h4><nav><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="mailto:support@macdh.com">联系支持</a></nav></div>
+  </div><div class="copy"><span>© 2026 SampleDir · Made by ssxm</span><span>version 1.0.4</span></div></div></footer>
+<script>(function(){var bars=96,html='',head=.38;for(var i=0;i<bars;i++){var env=Math.pow(Math.sin(Math.PI*i/bars),.55);var h=10+env*(16+Math.abs(Math.sin(i*1.6)*40)+Math.abs(Math.cos(i*.55))*26);h=Math.min(h,100);html+='<i class="'+(i/bars<head?'on':'')+'" style="height:'+h.toFixed(0)+'%"></i>';}var ws=document.querySelectorAll('.wave');for(var j=0;j<ws.length;j++){ws[j].innerHTML=html;}})();</script>
+</body></html>
