@@ -4,30 +4,30 @@
         <title>SampleDir</title>
         <item>
             <title>1.0.4</title>
+            <pubDate>Wed, 02 Dec 2026 23:32:03 +0800</pubDate>
+            <sparkle:version>29</sparkle:version>
+            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://api.macdh.com/api/version/download/SampleDir-1.0.4-arm64.29.dmg" length="3870959" type="application/octet-stream" sparkle:edSignature="8zM3Byy/y4xumMEWAJz18cnywiNVaWp9KDYdXVGYdWAR7NGzNy2BtSQq0XRI6PmudTVd8Hw45o6uCOY2ic4hDA=="/>
+        </item>
+        <item>
+            <title>1.0.4</title>
+            <pubDate>Wed, 02 Dec 2026 23:29:39 +0800</pubDate>
+            <sparkle:version>28</sparkle:version>
+            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://api.macdh.com/api/version/download//SampleDir-1.0.4-arm64.28.dmg" length="3871014" type="application/octet-stream" sparkle:edSignature="CeCuOGJZRgg5IEI5vqBouRiC3NU9rdpwOychFx0EYPi1Yflt7W/hT4pegxXdVW5nWc0A7FVeGAMP/ZXBpQv0CQ=="/>
+        </item>
+        <item>
+            <title>1.0.4</title>
             <pubDate>Wed, 02 Dec 2026 23:18:49 +0800</pubDate>
             <sparkle:version>27</sparkle:version>
             <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <enclosure url="https://api.macdh.com/api/version/download/SampleDir-1.0.4-arm64.27.dmg" length="3873505" type="application/octet-stream" sparkle:edSignature="2+eyXpOOUp9jSGBU3HBuRuyrHwldeT6D1ZScEO+JFa5XVT/ySkdG+r+KI2SBKkhtQ00H/o44oFMAVcdMJE+GDQ=="/>
-        </item>
-        <item>
-            <title>1.0.4</title>
-            <pubDate>Wed, 02 Dec 2026 23:17:18 +0800</pubDate>
-            <sparkle:version>26</sparkle:version>
-            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://api.macdh.com/api/version/download/SampleDir-1.0.4-arm64.26.dmg" length="3873521" type="application/octet-stream" sparkle:edSignature="c2H+oyU0ePnIk+RVfARwJn3Oml3j4g5PD5mP7l72oOX3Ch1H38ChwdF32iQcvb3wfKDJwBUAbtiCUCY0VuyzBA=="/>
-        </item>
-        <item>
-            <title>1.0.4</title>
-            <pubDate>Wed, 02 Dec 2026 23:13:29 +0800</pubDate>
-            <sparkle:version>25</sparkle:version>
-            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://api.macdh.com/api/version/download/SampleDir-1.0.4-arm64.25.dmg" length="3870964" type="application/octet-stream" sparkle:edSignature="4SlAJHzfccoxB1IPZhxwAq78IF4KXoreUNwqK1+f7kwuNbflgBx+ThZva3Ql+N/zLApKGvRI0uU7fYvS66cQCw=="/>
         </item>
     </channel>
 </rss>
