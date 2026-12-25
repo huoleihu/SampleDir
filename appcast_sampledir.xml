@@ -4,6 +4,15 @@
         <title>SampleDir</title>
         <item>
             <title>1.0.4</title>
+            <pubDate>Fri, 25 Dec 2026 11:45:30 +0800</pubDate>
+            <sparkle:version>30</sparkle:version>
+            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://api.macdh.com/api/version/download/SampleDir-1.0.4-arm64.30.dmg" length="3871382" type="application/octet-stream" sparkle:edSignature="/9uuPuHtQhXIBehLsokIRcrZYF/aseTNviCwgcjDNMMPmvKqa6yBcloPcKnnT5PCGgyrDio6biK5Qil+2ZMyBQ=="/>
+        </item>
+        <item>
+            <title>1.0.4</title>
             <pubDate>Wed, 02 Dec 2026 23:32:03 +0800</pubDate>
             <sparkle:version>29</sparkle:version>
             <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
@@ -19,15 +28,6 @@
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <enclosure url="https://api.macdh.com/api/version/download//SampleDir-1.0.4-arm64.28.dmg" length="3871014" type="application/octet-stream" sparkle:edSignature="CeCuOGJZRgg5IEI5vqBouRiC3NU9rdpwOychFx0EYPi1Yflt7W/hT4pegxXdVW5nWc0A7FVeGAMP/ZXBpQv0CQ=="/>
-        </item>
-        <item>
-            <title>1.0.4</title>
-            <pubDate>Wed, 02 Dec 2026 23:18:49 +0800</pubDate>
-            <sparkle:version>27</sparkle:version>
-            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://api.macdh.com/api/version/download/SampleDir-1.0.4-arm64.27.dmg" length="3873505" type="application/octet-stream" sparkle:edSignature="2+eyXpOOUp9jSGBU3HBuRuyrHwldeT6D1ZScEO+JFa5XVT/ySkdG+r+KI2SBKkhtQ00H/o44oFMAVcdMJE+GDQ=="/>
         </item>
     </channel>
 </rss>
