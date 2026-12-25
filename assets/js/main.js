@@ -559,10 +559,10 @@
         var v = json.version || '';
         var downloads = json.downloads || {};
 
-        // 更新 Hero 区版本号
+        // 更新 Hero 区版本号（含 build 号，来自 version.json.build）
         if (v) {
           var heroVer = document.getElementById('heroVersion');
-          if (heroVer) heroVer.textContent = 'v' + v + ' \u00B7 Apple Silicon';
+          if (heroVer) heroVer.textContent = 'v' + v + (json.build ? ' (build ' + json.build + ')' : '') + ' \u00B7 Apple Silicon';
         }
 
         // 更新百度网盘下载按钮 (version.json 的 downloads.Baidu 由用户维护)
